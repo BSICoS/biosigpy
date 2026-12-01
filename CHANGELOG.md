@@ -4,6 +4,12 @@ This file is the authoritative release history. GitHub Releases reuse the corres
 
 ## Unreleased
 
+## 2.0.0 - 2026-12-01
+
+- Added Python 3.14 and 3.15 support. The supported range is Python 3.10 through 3.15.
+- The stable release includes PPG pulse detection (`pulsedet`), delineation (`pulsedel`), envelope estimation (`pulsenv`) and respiratory cycle amplitude estimation (`tidalvolume`).
+- When upgrading from 0.3.x, update imports of `nan_filter`, `nan_filtfilt`, `lpd_filter` and `snap_to_peak` to `nanfilter`, `nanfiltfilt`, `lpdfilter` and `snaptopeak`. Pass zero-based sample positions to `snaptopeak` and interpret its output on that same grid.
+
 ## 2.0.0-beta - 2026-11-20
 
 - Added `resp.tidalvolume` for cycle amplitude and respiratory envelopes with optional gap-limited interpolation.

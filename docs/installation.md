@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Python 3.10–3.13
+- Python 3.10–3.15
 - NumPy 1.26.4 or newer
 - SciPy 1.11.4 or newer
 
