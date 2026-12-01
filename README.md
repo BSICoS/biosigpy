@@ -14,7 +14,7 @@ Install the latest release from PyPI:
 python -m pip install biosigpy
 ```
 
-Python 3.10–3.13, NumPy 1.26.4 or newer, and SciPy 1.11.4 or newer are supported. The [latest GitHub release](https://github.com/BSICoS/biosigpy/releases/latest) also provides the verified wheel and source archive. See the public [installation guide](https://bsicos.github.io/biosigpy/installation/) for the complete instructions.
+Python 3.10–3.15, NumPy 1.26.4 or newer, and SciPy 1.11.4 or newer are supported. The [latest GitHub release](https://github.com/BSICoS/biosigpy/releases/latest) also provides the verified wheel and source archive. See the public [installation guide](https://bsicos.github.io/biosigpy/installation/) for the complete instructions.
 
 ## Documentation
 
