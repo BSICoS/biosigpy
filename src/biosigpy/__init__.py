@@ -8,6 +8,8 @@ from biosigpy.ecg.baselineremove import (
 )
 from biosigpy.ecg.pantompkins import pantompkins
 from biosigpy.ecg.sloperange import SlopeRangeResult, sloperange
+from biosigpy.ecg.waveletbank import WaveletBank, waveletbank
+from biosigpy.ecg.waveletparams import WaveletParams, waveletparams
 from biosigpy.hrv.fillgaps import FillGapsResult, fillgaps
 from biosigpy.hrv.fdmetrics import (
     FdMetricsResult,
@@ -30,6 +32,8 @@ __all__ = [
     "OspResult",
     "SeparatedFdMetricsResult",
     "SlopeRangeResult",
+    "WaveletBank",
+    "WaveletParams",
     "__version__",
     "baselineremove",
     "fdmetrics",
@@ -40,4 +44,6 @@ __all__ = [
     "removefp",
     "sloperange",
     "tdmetrics",
+    "waveletbank",
+    "waveletparams",
 ]
