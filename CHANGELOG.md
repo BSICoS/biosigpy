@@ -4,6 +4,8 @@ This file is the authoritative release history. GitHub Releases reuse the corres
 
 ## Unreleased
 
+## 2.1.0 - 2026-12-21
+
 - Added `wavedet` for ECG beat detection and `wavedel` for delineating P, QRS and T waves at supplied beat times. Use `return_wavelets=True` in `wavedet` to reuse the wavelets in `wavedel`.
 - Added `waveletbank` to reuse filters across ECGs sampled at the same frequency via `filter_bank`, and `waveletparams` to inspect defaults or override individual settings via `params` in both functions.
 
