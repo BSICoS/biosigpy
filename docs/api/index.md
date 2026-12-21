@@ -9,6 +9,8 @@ The API pages document Python signatures and link to executable examples. For ex
 | [`baselineremove`](ecg/baselineremove.md) | Estimate and remove baseline wander from fiducial isoelectric samples. |
 | [`pantompkins`](ecg/pantompkins.md) | Detect ECG R waves and expose the processing signals. |
 | [`sloperange`](ecg/sloperange.md) | Derive a respiration signal from ECG slopes. |
+| [`wavedel`](ecg/wavedel.md) | Delineate P, QRS and T waves at supplied beat times. |
+| [`wavedet`](ecg/wavedet.md) | Detect QRS complexes and locate morphological R waves. |
 | [`waveletbank`](ecg/waveletbank.md) | Prepare five reusable wavelet filters for an ECG sampling frequency. |
 | [`waveletparams`](ecg/waveletparams.md) | Customize wavelet detection and delineation settings. |
 

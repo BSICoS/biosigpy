@@ -4,7 +4,11 @@ These values illustrate how to adjust individual settings. They are not
 recommendations for a specific recording.
 """
 
-from biosigpy.ecg import waveletparams
+from pathlib import Path
+
+import numpy as np
+
+from biosigpy.ecg import wavedel, wavedet, waveletparams
 
 
 def main() -> None:
@@ -25,6 +29,16 @@ def main() -> None:
 
     # Both forms resolve to the same validated settings.
     assert waveletparams(params) == waveletparams(overrides)
+
+    # Use the same settings for detection and delineation of the Medicom ECG.
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "ecg"
+    signals = np.genfromtxt(
+        fixtures / "medicom_mtd_ecg_respiration.csv", delimiter=",", names=True
+    )
+    ecg, fs = signals["ecg"], 256
+    beats = wavedet(ecg, fs, params=params, return_wavelets=True)
+    fiducials = wavedel(ecg, fs, beats.qrs_times, beats.wavelets, params=params)
+    assert fiducials.qrs_times.shape == beats.qrs_times.shape
 
 
 if __name__ == "__main__":

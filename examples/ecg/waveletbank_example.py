@@ -8,28 +8,27 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.signal import freqz, lfilter
+from scipy.signal import freqz
 
-from biosigpy.ecg import waveletbank
+from biosigpy.ecg import wavedet, waveletbank
 
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "ecg"
 
 
 def main() -> None:
-    # Load the ECG and use the annotated R wave of beat 104 as the time origin.
+    # Load the ECG and use the principal QRS mark of beat 104 as the time origin.
     signals = np.genfromtxt(
         FIXTURES / "medicom_mtd_ecg_respiration.csv", delimiter=",", names=True
     )
-    marks = np.genfromtxt(
-        FIXTURES / "medicom_mtd_r_wave_timing.csv", delimiter=",", names=True
-    )
     fs = 256
-    time_ms = 1000 * (signals["time"] - marks["r_wave_times"][103])
-    visible = np.flatnonzero(np.abs(time_ms) <= 400)
 
     # The filters depend only on fs. The wavelet coefficients depend on the ECG.
     bank = waveletbank(fs)
+    result = wavedet(signals["ecg"], fs, filter_bank=bank, return_wavelets=True)
+    block = result.wavelets.blocks[0]
+    time_ms = 1000 * (signals["time"][block.first : block.last + 1] - result.qrs_times[103])
+    visible = np.abs(time_ms) <= 400
     limit_ms = 1000 * max(bank.delays) / fs
     fig, axes = plt.subplots(5, 3, figsize=(11, 8), sharex="col", layout="constrained")
     fig.suptitle("Wavelet bank at 256 Hz   |   Medicom beat 104")
@@ -46,9 +45,7 @@ def main() -> None:
         magnitude.plot(frequency, np.abs(response), color=color)
         magnitude.set_xlim(0, fs / 2)
 
-        # Align the causal output with the original ECG sample grid.
-        filtered = lfilter(kernel, 1, signals["ecg"])
-        beat.plot(time_ms[visible], filtered[visible + bank.delays[i]], color=color)
+        beat.plot(time_ms[visible], block.coefficients[visible, i], color=color)
         beat.axvline(0, linestyle="--", color="0.4")
         beat.set_xlim(-400, 400)
         for axis in axes[i]:
@@ -59,7 +56,7 @@ def main() -> None:
     axes[0, 2].set_title("ECG wavelet coefficients")
     axes[-1, 0].set_xlabel("Lag (ms)")
     axes[-1, 1].set_xlabel("Frequency (Hz)")
-    axes[-1, 2].set_xlabel("Time from R wave (ms)")
+    axes[-1, 2].set_xlabel("Time from QRS reference (ms)")
     plt.show()
 
 
